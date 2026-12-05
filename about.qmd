@@ -1,0 +1,76 @@
+# Исследование и выводы
+
+> *«Почему этот проект интересный? Потому что белки кажутся мне хорошенькими и смешными:)»*
+> - Саша Бодина, автор проекта
+
+## Внешний вид белок
+
+Белки действительно очень миловидные. На рисунке 1 можно посмотреть, как они выглядят.
+
+::: {#fig-penguins layout-ncol="3"}
+![**Белка раз**](https://pioneerhunt.ru/upload/media/zhivotnye/641//66a54ff5a7ff6.jpg){fig-alt="Белочка на дереве" height="220"}
+
+![**Белка два**](https://elaginpark.org/upload/iblock/a29/a2996f3508154897357de588b8ea473f.jpg){fig-alt="Белочка ест" height="220"}
+
+![**Белка три**](https://n1s1.hsmedia.ru/80/96/25/80962507b1c827383d16c4a13a001739/728x546_1_a5b3f5df4395b92cb6b63c19f65daebe@3648x2736_0xac120003_3631680081670590469.jpeg.webp){fig-alt="Просто смешная белка" height="220"}
+:::
+
+### Где узнать больше о белках
+
+Подробнее о белках можно прочитать [здесь](https://turclub-pik.ru/blog/belka-opisanie-zhivotnogo-obraz-zhizni-fakty/){target="_blank"}, а мы вернёмся к описанию проекта.
+
+## Количество наблюдений белок во время переписи
+Посмотрим, как менялось количество наблюдений белок во время переписи.
+
+### Подготовка
+```{r}
+library(tidyverse)
+
+squirrels <- read_csv("squirrels.csv")
+```
+
+
+### Подсчёты и таблица
+```{r}
+squirrels_by_date <- squirrels |>
+  mutate(date = as.Date(as.character(date), format = "%m%d%Y")) |>
+  count(date) |>
+  arrange(date) |>
+  rename(
+    Дата = date,
+    "Количество наблюдений" = n
+  )
+
+squirrels_by_date
+```
+
+
+*Чтобы было симпатичнее, сделаем другую таблицу*
+```{r}
+knitr::kable(
+  squirrels_by_date,
+  caption = "Количество наблюдений белок по датам"
+)
+```
+
+
+**Теперь построим график**
+
+```{r}
+squirrels_by_date |>
+  ggplot(aes(Дата, `Количество наблюдений`)) +
+  geom_line() +
+  geom_point() +
+  scale_x_date(date_breaks = "1 day", date_labels = "%d.%m") +
+  labs(
+    title = "Количество наблюдений белок во время переписи",
+    x = "Дата",
+    y = "Количество наблюдений"
+  ) +
+  theme_grey() +
+  theme(
+    axis.text.x = element_text(angle = 45)
+  )
+```
+
+***Спасибо за внимание!***

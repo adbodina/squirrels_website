@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Перепись белок"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - about.qmd
+
+format:
+  html:
+    theme:
+      - united
+    css: styles.css
+    toc: true
+    code-fold: show
+    code-summary: "Раскрыть/скрыть код"
+    embed-resources: true
+    df-print: paged
+
+lang: ru
+author: "Бодина Александра"
+date: today
+execute: 
+  echo: true
+  warning: false
+  message: false
+
+
